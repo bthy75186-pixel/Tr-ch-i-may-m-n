@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Meme KHTN 9</title>
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:#fff;
+    text-align:center;
+    padding:20px;
+  }
+  .box{
+    background: rgba(0,0,0,0.35);
+    padding:20px;
+    border-radius:16px;
+    max-width:420px;
+    margin:auto;
+  }
+  button{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🎮 Quiz Meme KHTN 9</h2>
+  <p id="q"></p>
+  <div id="a"></div>
+</div>
+
+<script>
+const quiz = [
+{
+ q:"Câu 1. Carbon có bao nhiêu dạng tồn tại?",
+ a:["1","2","3","4"],
+ c:2
+},
+{
+ q:"Câu 2. Lipid thuộc vào dạng tồn tại nào của carbon?",
+ a:["Đơn chất","Hợp chất vô cơ","Hợp chất hữu cơ","Kim loại"],
+ c:2
+},
+{
+ q:"Câu 3. Đốt nhiên liệu hóa thạch thiếu oxygen sẽ:",
+ a:["Chỉ tạo CO₂","Không tạo khí","Tạo SO₂","Dễ tạo CO"],
+ c:3
+},
+{
+ q:"Câu 4. Methane trong tự nhiên chủ yếu sinh ra từ:",
+ a:["Núi lửa","Khí quyển","Phân hủy kỵ khí chất hữu cơ","Quang hợp"],
+ c:2
+},
+{
+ q:"Câu 5. Khi nào hợp chất carbon bị phân hủy thành muối carbonate và nhiên liệu hóa thạch?",
+ a:["Tiếp xúc ánh sáng","Gặp oxygen","Nhiệt độ cao","Động, thực vật bị vùi lấp"],
+ c:3
+},
+{
+ q:"Câu 6. Quá trình nào KHÔNG thải ra CO₂?",
+ a:["Hô hấp","Đốt nhiên liệu","Phân hủy","Quang hợp"],
+ c:3
+}
+];
+
+let i=0;
+const q=document.getElementById("q");
+const a=document.getElementById("a");
+
+function load(){
+ q.innerText=quiz[i].q;
+ a.innerHTML="";
+ quiz[i].a.forEach((x,j)=>{
+  const b=document.createElement("button");
+  b.innerText=x;
+  b.onclick=()=>check(j);
+  a.appendChild(b);
+ });
+}
+function check(j){
+ alert(j===quiz[i].c ? "ĐÚNG 🎉😎" : "SAI 😅❌");
+ i++;
+ if(i<quiz.length) load();
+ else q.innerText="🎊 Hoàn thành quiz!";
+ a.innerHTML="";
+}
+load();
+</script>
+
+</body>
+</html>
